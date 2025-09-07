@@ -1,0 +1,35 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class NumberGuessing {
+    public static void main(String[] args) {
+        Random rand = new Random();
+        int targetNumber = rand.nextInt (10) + 1;
+        int maxGuesses = 5;
+        int guessCount = 0;
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Guess the number between 1 and 10. You have " + maxGuesses + " attempts!");
+
+        while (guessCount < maxGuesses) {
+            System.out.print("Enter your guess: ");
+            int userGuess = scanner.nextInt();
+            guessCount++;
+
+            if (userGuess == targetNumber) {
+                System.out.println("You have guessed the right number.");
+                break;
+            } else if (userGuess < targetNumber) {
+                System.out.println("Too low, try again.");
+            } else {
+                System.out.println("Too high, try again.");
+            }
+
+            if (guessCount == maxGuesses) {
+                System.out.println("You've used all your attempts. The correct number was: " + targetNumber);
+            }
+        }
+
+        scanner.close();
+    }
+}
